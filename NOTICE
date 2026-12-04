@@ -1,0 +1,137 @@
+Chamomile Emacs — upstream notices
+=================================
+
+This personal configuration is derived from Centaur Emacs:
+https://github.com/seagle0128/.emacs.d
+
+Rebranding configuration identifiers does not change upstream authorship.
+The notices below were consolidated from the source-file headers; they have
+not been reassigned to the author of this personal configuration.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+Distributed WITHOUT ANY WARRANTY, including the implied warranties of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+The complete GNU General Public License is retained in LICENSE.
+
+Attribution by source file
+--------------------------
+
+init.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+early-init.el
+Copyright (C) 2019-2026 Vincent Zhang
+
+init-mini.el
+Copyright (C) 2018-2026 Vincent Zhang
+
+lisp/init-base.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-bookmark.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-c.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-check.el
+Copyright (C) 2009-2026 Vincent Zhang
+
+lisp/init-completion.el
+Copyright (C) 2016-2026 Vincent Zhang
+
+lisp/init-const.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-custom.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-dap.el
+Copyright (C) 2023-2026 Vincent Zhang
+
+lisp/init-dashboard.el
+Copyright (C) 2018-2026 Vincent Zhang
+
+lisp/init-dict.el
+Copyright (C) 2021 Vincent Zhang
+
+lisp/init-dired.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-edit.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-elisp.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-eshell.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-funcs.el
+Copyright (C) 2018-2026 Vincent Zhang
+
+lisp/init-go.el
+Copyright (C) 2018-2026 Vincent Zhang
+
+lisp/init-highlight.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-hydra.el
+Copyright (C) 2019-2026 Vincent Zhang
+
+lisp/init-ibuffer.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-kill-ring.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-lsp.el
+Copyright (C) 2018-2026 Vincent Zhang
+
+lisp/init-markdown.el
+Copyright (C) 2009-2026 Vincent Zhang
+
+lisp/init-org.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-package.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-prog.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-python.el
+Copyright (C) 2010-2026 Vincent Zhang
+
+lisp/init-reader.el
+Copyright (C) 2019-2026 Vincent Zhang
+
+lisp/init-rust.el
+Copyright (C) 2019-2026 Vincent Zhang
+
+lisp/init-shell.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-snippet.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-treemacs.el
+Copyright (C) 2018-2026 Vincent Zhang
+
+lisp/init-ui.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-utils.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-vc.el
+Copyright (C) 2016-2026 Vincent Zhang
+
+lisp/init-web.el
+Copyright (C) 2016-2026 Vincent Zhang
+
+lisp/init-window.el
+Copyright (C) 2006-2026 Vincent Zhang
+
+lisp/init-workspace.el
+Copyright (C) 2018-2026 Vincent Zhang
