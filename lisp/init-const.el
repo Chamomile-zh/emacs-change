@@ -5,10 +5,6 @@
 
 ;;; Code:
 
-(defconst chamomile-custom-example-file
-  (locate-user-emacs-file "custom-example.el")
-  "Custom example file of Chamomile Emacs.")
-
 (defconst emacs/>=29p
   (>= emacs-major-version 29)
   "Emacs is 29 or above.")

@@ -16,17 +16,6 @@
 (defvar use-package-enable-imenu-support)
 
 (declare-function set-package-archives "init-funcs")
-(declare-function chamomile-test-package-archives "init-funcs")
-
-;; At first startup
-(when (and (not (file-exists-p custom-file))
-           (file-exists-p chamomile-custom-example-file))
-  ;; Copy template
-  (copy-file chamomile-custom-example-file custom-file)
-
-  ;; Test and select the fastest package archives
-  (message "Testing connection... Please wait a moment.")
-  (set-package-archives (chamomile-test-package-archives 'nochart)))
 
 ;; Load `custom-file'
 (load custom-file 'noerror)

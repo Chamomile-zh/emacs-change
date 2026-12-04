@@ -165,15 +165,11 @@ interactively.  Turn the filename into a URL with function
 
 ;; Open custom file
 (defun find-custom-file ()
-  "Open the custom file.
-If it doesn't exist, copy the example file to create it."
+  "Open the custom file."
   (interactive)
-  (unless (file-exists-p custom-file)
-    (if (file-exists-p chamomile-custom-example-file)
-        (copy-file chamomile-custom-example-file custom-file)
-      (user-error "The file `%s' doesn't exist" chamomile-custom-example-file)))
-  (when (file-exists-p custom-file)
-    (find-file custom-file)))
+  (if (file-exists-p custom-file)
+      (find-file custom-file)
+    (user-error "The file `%s' doesn't exist" custom-file)))
 
 (defun icons-displayable-p ()
   "Return non-nil if icons are displayable."
