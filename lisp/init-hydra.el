@@ -73,7 +73,6 @@
         ("a" global-aggressive-indent-mode "aggressive indent *" :toggle t)
         ("d" global-hungry-delete-mode "hungry delete *" :toggle t)
         ("e" electric-pair-mode "electric pair *" :toggle t)
-        ("c" flyspell-mode "spell check" :toggle t)
         ("s" prettify-symbols-mode "pretty symbol" :toggle t)
         ("l" global-page-break-lines-mode "page break lines *" :toggle t)
         ("b" display-battery-mode "battery *" :toggle t)

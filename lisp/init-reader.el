@@ -45,7 +45,7 @@
          ("h" . elfeed-hydra/body)
          ("?" . elfeed-hydra/body))
   :init (setq url-queue-timeout 30
-              elfeed-db-directory (locate-user-emacs-file ".elfeed")
+              elfeed-db-directory (expand-file-name "elfeed/" chamomile-cache-dir)
               elfeed-show-entry-switch #'pop-to-buffer
               elfeed-show-entry-delete #'delete-window
               elfeed-feeds '(("https://planet.emacslife.com/atom.xml" planet emacslife)

@@ -38,7 +38,7 @@
              when (font-available-p font)
              return (set-face-attribute 'default nil
                                         :family font
-                                        :height 100))
+                                        :height 110))
 
     ;; Set mode-line font
     (cl-loop for font in '("Arial" "Helvetica" "Times New Roman")

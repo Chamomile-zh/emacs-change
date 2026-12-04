@@ -5,6 +5,10 @@
 
 ;;; Code:
 
+(defconst chamomile-cache-dir
+  (locate-user-emacs-file ".cache/")
+  "Cache directory for runtime data files.")
+
 (defconst emacs/>=29p
   (>= emacs-major-version 29)
   "Emacs is 29 or above.")

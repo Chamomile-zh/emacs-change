@@ -259,6 +259,7 @@ prepended to the element after the #+HEADER: tag."
            ("C-c n j" . org-roam-dailies-capture-today))
     :custom
     (org-roam-directory chamomile-org-directory)
+    (org-roam-db-location (expand-file-name "org-roam/org-roam.db" chamomile-cache-dir))
     (org-roam-node-display-template (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
     (org-roam-graph-viewer #'chamomile-browse-url)
     :config

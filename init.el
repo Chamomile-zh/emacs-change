@@ -98,6 +98,7 @@ as recursive scanning slows down startup."
 (require 'init-rust)
 (require 'init-python)
 (require 'init-web)
+(require 'init-zig)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; init.el ends here

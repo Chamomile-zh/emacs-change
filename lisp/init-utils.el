@@ -26,7 +26,6 @@
                  ("C-c n"     . "org-roam")
                  ("C-c o"     . "org")
                  ("C-c t"     . "hl-todo")
-                 ("C-c z"     . "kirigami")
                  ("C-c C-a"   . "activities")
                  ("C-c C-z"   . "browse")
                  ("C-x 8"     . "unicode")
@@ -113,7 +112,8 @@
 (use-package persistent-scratch
   :custom
   (persistent-scratch-backup-file-name-format "%Y-%m-%d")
-  (persistent-scratch-backup-directory (locate-user-emacs-file "persistent-scratch"))
+  (persistent-scratch-save-file (expand-file-name "persistent-scratch/scratch" chamomile-cache-dir))
+  (persistent-scratch-backup-directory (expand-file-name "persistent-scratch/backups/" chamomile-cache-dir))
   :bind (:map persistent-scratch-mode-map
          ([remap kill-buffer] . (lambda (&rest _)
                                   (interactive)

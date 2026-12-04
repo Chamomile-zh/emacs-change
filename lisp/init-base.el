@@ -55,13 +55,15 @@
 
 ;; Save place
 (use-package saveplace
-  :hook (after-init . save-place-mode))
+  :hook (after-init . save-place-mode)
+  :init (setq save-place-file (expand-file-name "save-place/places.eld" chamomile-cache-dir)))
 
 ;; History
 (use-package recentf
   :bind (("C-x C-r" . recentf-open-files))
   :hook (after-init . recentf-mode)
   :init (setq recentf-max-saved-items 300
+              recentf-save-file (expand-file-name "recentf/recentf.eld" chamomile-cache-dir)
               recentf-exclude
               '("\\.?cache" ".cask" "url" "COMMIT_EDITMSG\\'" "bookmarks"
                 "\\.\\(?:gz\\|gif\\|svg\\|png\\|jpe?g\\|bmp\\|xpm\\)$"
@@ -76,6 +78,7 @@
   :hook (after-init . savehist-mode)
   :init (setq enable-recursive-minibuffers t ; Allow commands in minibuffers
               history-length 1000
+              savehist-file (expand-file-name "savehist/history" chamomile-cache-dir)
               savehist-additional-variables '(mark-ring
                                               global-mark-ring
                                               search-ring

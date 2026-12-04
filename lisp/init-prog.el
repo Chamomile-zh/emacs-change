@@ -28,7 +28,7 @@
       ;; Built into Emacs 31+
       (use-package treesit
         :ensure nil
-        :custom (treesit-enabled-modes '(not rust-mode markdown-mode)))
+        :custom (treesit-enabled-modes t))
     ;; Automatic Tree-sitter grammar management
     (use-package treesit-auto
       :defines treesit-auto-langs
@@ -72,41 +72,20 @@
 (use-package apheleia
   :hook (after-init . apheleia-global-mode))
 
-;; Run commands quickly
-(use-package quickrun
-  :bind (("C-<f5>" . quickrun)
-         ("C-c x"  . quickrun)))
-
 ;; ---------------------------------------------------------------------------
 ;; Miscellaneous Programming Modes
 ;; ---------------------------------------------------------------------------
 (use-package cask-mode)
 (use-package cmake-mode)
 (use-package csv-mode)
-(use-package cue-sheet-mode)
-(use-package dart-mode)
 (use-package lua-mode)
-(use-package v-mode)
-(use-package vimrc-mode)
 
 (use-package powershell
   :custom (explicit-pwsh.exe-args explicit-powershell.exe-args))
 
 (if (chamomile-treesit-available-p)
-    (progn
-      (use-package julia-ts-mode)
-      (use-package mermaid-ts-mode
-        :mode ("\\.mmd\\'"))
-      (use-package scala-ts-mode)
-      (use-package swift-ts-mode
-        :mode ("\\.swift\\'"))
-      (use-package yaml-ts-mode))
-  (progn
-    (use-package julia-mode)
-    (use-package mermaid-mode)
-    (use-package scala-mode)
-    (use-package swift-mode)
-    (use-package yaml-mode)))
+    (use-package yaml-ts-mode)
+  (use-package yaml-mode))
 
 ;; Protobuf item configuration
 (use-package protobuf-mode
@@ -122,18 +101,6 @@
 (use-package nxml-mode
   :ensure nil
   :mode ("\\.xaml\\'"))
-
-;; Fish shell item and auto-formatting
-(use-package fish-mode
-  :commands fish_indent-before-save
-  :defines eglot-server-programs
-  :hook (fish-mode . (lambda ()
-                       "Integrate `fish_indent` formatting with Fish shell mode."
-                       (add-hook 'before-save-hook #'fish_indent-before-save)))
-  :config
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '(fish-mode . ("fish-lsp" "start")))))
 
 (provide 'init-prog)
 

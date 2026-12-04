@@ -239,8 +239,6 @@ value of the selected COLOR."
            ("C-x C-d" . consult-dir)
            ("C-x C-j" . consult-dir-jump-file)))
 
-  (use-package consult-flyspell
-    :bind ("M-g s" . consult-flyspell))
 
   (use-package consult-yasnippet
     :bind ("M-g y" . consult-yasnippet))

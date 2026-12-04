@@ -72,24 +72,6 @@
   :ensure nil
   :hook (prog-mode . goto-address-prog-mode))
 
-;; Jump to things in Emacs tree-style
-(use-package avy
-  :bind (("C-:"   . avy-goto-char)
-         ("C-'"   . avy-goto-char-2)
-         ("M-g l" . avy-goto-line)
-         ("M-g w" . avy-goto-word-1)
-         ("M-g e" . avy-goto-word-0))
-  :hook (after-init . avy-setup-default)
-  :config (setq avy-all-windows nil
-                avy-all-windows-alt t
-                avy-background t
-                avy-style 'pre))
-
-;; Kill text between the point and the character CHAR
-(use-package avy-zap
-  :bind (("M-z" . avy-zap-to-char-dwim)
-         ("M-Z" . avy-zap-up-to-char-dwim)))
-
 ;; Quickly follow links
 (use-package link-hint
   :defines (Info-mode-map
@@ -135,10 +117,6 @@
                           (error
                            nil)))))))
 
-;; Jump to Chinese characters
-(use-package ace-pinyin
-  :hook (after-init . ace-pinyin-global-mode))
-
 ;; Show number of matches in mode-line while searching
 (use-package anzu
   :bind (([remap query-replace] . anzu-query-replace)
@@ -151,14 +129,6 @@
 ;; Redefine M-< and M-> for some modes
 (use-package beginend
   :hook (after-init . beginend-global-mode))
-
-;; Drag stuff (lines, words, region, etc...) around
-(use-package drag-stuff
-  :autoload drag-stuff-define-keys
-  :hook (after-init . drag-stuff-global-mode)
-  :config
-  (add-to-list 'drag-stuff-except-modes 'org-mode)
-  (drag-stuff-define-keys))
 
 ;; A comprehensive visual interface to diff & patch
 (use-package ediff
@@ -180,41 +150,9 @@
 ;; Visual `align-regexp'
 (use-package ialign)
 
-;; Edit multiple regions in the same way simultaneously
-(use-package iedit
-  :bind (:map global-map
-         ("C-;" . iedit-mode)
-         ("C-x r RET" . iedit-rectangle-mode)
-         :map isearch-mode-map
-         ("C-;" . iedit-mode-from-isearch)
-         :map esc-map
-         ("C-;" . iedit-execute-last-modification)
-         :map help-map
-         ("C-;" . iedit-mode-toggle-on-function)))
-
-;; Increase selected region by semantic units
-(use-package expand-region
-  :functions chamomile-treesit-available-p treesit-buffer-root-node
-  :bind ("C-=" . er/expand-region)
-  :config
-  (when (chamomile-treesit-available-p)
-    (defun treesit-mark-bigger-node ()
-      "Use tree-sitter to mark regions."
-      (let* ((root (treesit-buffer-root-node))
-             (node (treesit-node-descendant-for-range root (region-beginning) (region-end)))
-             (node-start (treesit-node-start node))
-             (node-end (treesit-node-end node)))
-        ;; Node fits the region exactly. Try its parent node instead.
-        (when (and (= (region-beginning) node-start) (= (region-end) node-end))
-          (when-let* ((node (treesit-node-parent node)))
-            (setq node-start (treesit-node-start node)
-                  node-end (treesit-node-end node))))
-        (set-mark node-end)
-        (goto-char node-start)))
-    (add-to-list 'er/try-expand-list 'treesit-mark-bigger-node)))
-
 ;; Multiple cursors
 (use-package multiple-cursors
+  :custom (mc/list-file (expand-file-name "multiple-cursors/mc-lists.el" chamomile-cache-dir))
   :bind (("C-c m" . multiple-cursors-hydra/body)
          ("C-S-c C-S-c"   . mc/edit-lines)
          ("C->"           . mc/mark-next-like-this)
@@ -247,33 +185,6 @@
 	(("0" mc/insert-numbers "insert numbers" :exit t)
 	 ("A" mc/insert-letters "insert letters" :exit t)))))
 
-;; Smartly select region, rectangle, multi cursors
-(use-package smart-region
-  :hook (emacs-startup . smart-region-on))
-
-;; On-the-fly spell checker
-(use-package flyspell
-  :ensure nil
-  :functions file-too-big-p
-  :if (executable-find "aspell")
-  :bind (:map flyspell-mode-map
-         ("C-;" . nil)
-         ("C-," . nil)
-         ("C-." . nil))
-  :hook ((text-mode . (lambda ()
-                        "Check spells unless the file is too big."
-                        (unless (file-too-big-p)
-                          (flyspell-mode 1))))
-         (prog-mode . (lambda ()
-                        "Check spells unless the file is too big."
-                        (unless (file-too-big-p)
-                          (flyspell-prog-mode)))))
-  :init (setq flyspell-issue-message-flag nil
-              flyspell-issue-welcome-flag nil
-              flyspell-delay-use-timer t
-              ispell-program-name "aspell"
-              ispell-extra-args '("--sug-mode=ultra" "--lang=en_US" "--run-together")))
-
 ;; Hungry deletion
 (use-package hungry-delete
   :hook (after-init . global-hungry-delete-mode)
@@ -281,63 +192,15 @@
               hungry-delete-except-modes
               '(help-mode minibuffer-mode minibuffer-inactive-mode calc-mode)))
 
-;; Move to the beginning/end of line or code
-(use-package mwim
-  :bind (([remap move-beginning-of-line] . mwim-beginning)
-         ([remap move-end-of-line] . mwim-end)))
-
 ;; Treat undo history as a tree
 (use-package vundo
   :bind ("C-x u" . vundo)
   :config (setq vundo-glyph-alist vundo-unicode-symbols))
 
-;; Goto last change
-(use-package goto-chg
-  :bind ("C-," . goto-last-change))
-
 ;; Handling capitalized subwords in a nomenclature
 (use-package subword
   :ensure nil
   :hook (prog-mode minibuffer-setup))
-
-;; A unified method to fold and unfold text
-(use-package kirigami
-  :pretty-hydra
-  ((:title (pretty-hydra-title "Kirigami" 'octicon "nf-oct-fold")
-    :color amaranth :quit-key ("q" "C-g"))
-   ("Fold"
-    (("o" kirigami-open-fold "open fold at point")
-     ("O" kirigami-open-fold-rec "open fold recursively")
-     ("r" kirigami-open-folds "open all folds")
-     ("c" kirigami-close-fold "close fold at point")
-     ("m" kirigami-close-folds "close all folds")
-     ("a" kirigami-toggle-fold "toggle fold at point"))
-    "Move"
-    (("C-a" mwim-beginning-of-code-or-line "⭰")
-     ("C-e" mwim-end-of-code-or-line "⭲")
-     ("C-b" backward-char "←")
-     ("C-n" next-line "↓")
-     ("C-p" previous-line "↑")
-     ("C-f" forward-char "→")
-     ("C-v" pager-page-down "↘")
-     ("M-v" pager-page-up "↖")
-     ("M-<" beginning-of-buffer "⭶")
-     ("M->" end-of-buffer "⭸"))))
-  :custom
-  ;; Add Kirigami to the menu bar and context menu (`context-menu-mode').
-  (kirigami-show-menu-bar t)
-  (kirigami-show-context-menu t)
-  :bind (:map kirigami-mode-map
-         ("C-~" . kirigami-hydra/body)
-         ("M-RET" . kirigami-hydra/body)
-
-         ("C-c z o" . kirigami-open-fold)     ; Open fold at point
-         ("C-c z O" . kirigami-open-fold-rec) ; Open fold recursively
-         ("C-c z r" . kirigami-open-folds)    ; Open all folds
-         ("C-c z c" . kirigami-close-fold)    ; Close fold at point
-         ("C-c z m" . kirigami-close-folds)   ; Close all folds
-         ("C-c z a" . kirigami-toggle-fold))  ; Toggle fold at point
-  :hook (after-init . kirigami-global-mode))
 
 ;; Flexible text folding
 (use-package hideshow
@@ -355,8 +218,8 @@
      ("h" hs-hide-block "hide block")
      ("l" hs-hide-level "hide level"))
     "Move"
-    (("C-a" mwim-beginning-of-code-or-line "⭰")
-     ("C-e" mwim-end-of-code-or-line "⭲")
+    (("C-a" move-beginning-of-line "⭰")
+     ("C-e" move-end-of-line "⭲")
      ("C-b" backward-char "←")
      ("C-n" next-line "↓")
      ("C-p" previous-line "↑")

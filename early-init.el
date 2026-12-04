@@ -5,6 +5,13 @@
 
 ;;; Code:
 
+;; Redirect runtime data files into .cache/
+(let ((cache-dir (locate-user-emacs-file ".cache/")))
+  (setq auto-save-list-file-prefix (expand-file-name "auto-save-list/.saves-" cache-dir)
+        tramp-persistency-file-name (expand-file-name "tramp" cache-dir))
+  (when (fboundp 'startup-redirect-eln-cache)
+    (startup-redirect-eln-cache (expand-file-name "eln-cache" cache-dir))))
+
 ;; PERF: Defer garbage collection further back in the startup process.
 ;; `gcmh-mode' (in init-base.el) will restore this after startup.
 (setq gc-cons-percentage 1.0)

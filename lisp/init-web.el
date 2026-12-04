@@ -66,7 +66,8 @@
 
 ;; Typescript
 (unless (and (chamomile-treesit-available-p)
-             (fboundp 'typescript-ts-mode))
+             (fboundp 'typescript-ts-mode)
+             (treesit-ready-p 'typescript))
   (use-package typescript-mode
     :functions chamomile-treesit-available-p))
 
