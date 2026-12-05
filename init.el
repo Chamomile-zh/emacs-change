@@ -64,7 +64,6 @@ as recursive scanning slows down startup."
 (require 'init-completion)
 (require 'init-snippet)
 (require 'init-check)
-(require 'init-compile)
 
 (require 'init-bookmark)
 (require 'init-dashboard)

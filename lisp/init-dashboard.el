@@ -34,7 +34,7 @@
         dashboard-path-max-length 60
         dashboard-center-content t
         dashboard-vertically-center-content t
-        dashboard-show-shortcuts nil
+        dashboard-show-shortcuts t
         dashboard-items '((recents . 8)
                           (restore . 10)
                           (projects . 5)
@@ -150,7 +150,7 @@
         (add-text-properties
          start (point)
          '(chamomile-dashboard-section restore
-                                     rear-nonsticky (chamomile-dashboard-section)))))
+                                       rear-nonsticky (chamomile-dashboard-section)))))
 
     (defun dashboard-jump-to-restore ()
       "Jump to the first entry of the Restore section."

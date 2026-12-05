@@ -50,7 +50,8 @@ early-init.el
 - 整个文件：`lisp/init-markdown.el`（不写 Markdown）、`lisp/init-treemacs.el`（不用文件树）。
 - `lisp/init-edit.el` 删除的包：`avy`、`ace-pinyin`、`avy-zap`、`mwim`、`goto-chg`、`expand-region`、`smart-region`、`kirigami`、`drag-stuff`、`flyspell`、`iedit`（后两个依赖 `avy`，一并删除）。
 - `lisp/init-prog.el` 删除的包：`quickrun`、`cue-sheet-mode`、`dart-mode`、`v-mode`、`vimrc-mode`、`julia-mode`/`julia-ts-mode`、`mermaid-mode`/`mermaid-ts-mode`、`scala-mode`/`scala-ts-mode`、`swift-mode`/`swift-ts-mode`、`fish-mode`。
-- 连带清理过：`init-window.el` 的 popper 列表、`init-markdown` 相关的 `markdown-mode`/`gfm-mode` 引用、`consult-flyspell`、`init-hydra.el` 的拼写检查开关、`init-highlight.el` 的 iedit 联动 hook。
+- `lisp/init-org.el` 删除的包：`org-roam`、`org-roam-ui`（用户不用双链笔记，避免 SQLite/Node 依赖）。
+- 连带清理过：`init-window.el` 的 popper 列表、`init-markdown` 相关的 `markdown-mode`/`gfm-mode` 引用、`consult-flyspell`、`init-hydra.el` 的拼写检查开关、`init-highlight.el` 的 iedit 联动 hook、`init-utils.el` 的 `C-c n` which-key 前缀。
 
 ## 命名与文件头
 
@@ -85,7 +86,6 @@ early-init.el
 | elfeed | `.cache/elfeed/` |
 | persistent-scratch | `.cache/persistent-scratch/`（scratch + backups） |
 | multiple-cursors | `.cache/multiple-cursors/mc-lists.el` |
-| org-roam | `.cache/org-roam/org-roam.db` |
 | native-comp（eln-cache） | `.cache/eln-cache`（经 `startup-redirect-eln-cache`） |
 
 `.cache/` 在 `.gitignore` 中。不要把 `elpa/`、`site-lisp/`、`snippets/`、`package-quickstart.el` 移进 `.cache/`。

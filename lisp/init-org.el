@@ -246,34 +246,6 @@ prepended to the element after the #+HEADER: tag."
            ("SPC" . org-tree-slide-move-next-tree))
     :custom (org-tree-slide-skip-outline-level 3)))
 
-;; Roam
-(when (and (fboundp 'sqlite-available-p)
-           (sqlite-available-p))
-  (use-package org-roam
-    :functions chamomile-browse-url org-roam-db-autosync-mode
-    :bind (("C-c n l" . org-roam-buffer-toggle)
-           ("C-c n f" . org-roam-node-find)
-           ("C-c n g" . org-roam-graph)
-           ("C-c n i" . org-roam-node-insert)
-           ("C-c n c" . org-roam-capture)
-           ("C-c n j" . org-roam-dailies-capture-today))
-    :custom
-    (org-roam-directory chamomile-org-directory)
-    (org-roam-db-location (expand-file-name "org-roam/org-roam.db" chamomile-cache-dir))
-    (org-roam-node-display-template (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
-    (org-roam-graph-viewer #'chamomile-browse-url)
-    :config
-    (unless (file-exists-p org-roam-directory)
-      (make-directory org-roam-directory))
-    (add-to-list 'org-agenda-files org-roam-directory)
-
-    ;; Keep Org-roam session automatically synchronized
-    (org-roam-db-autosync-mode))
-
-  (use-package org-roam-ui
-    :bind ("C-c n u" . org-roam-ui-mode)
-    :init (setq org-roam-ui-browser-function #'chamomile-browse-url)))
-
 (provide 'init-org)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -48,11 +48,7 @@
     :init (treemacs-nerd-icons-config))
 
   (use-package treemacs-magit
-    :demand t)
-
-  (use-package treemacs-tab-bar
-    :demand t
-    :config (treemacs-set-scope-type 'Tabs)))
+    :demand t))
 
 (provide 'init-treemacs)
 

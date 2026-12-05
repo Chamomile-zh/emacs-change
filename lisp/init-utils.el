@@ -23,7 +23,6 @@
                  ("C-c c"     . "consult")
                  ("C-c d"     . "dict")
                  ("C-c l"     . "link-hint")
-                 ("C-c n"     . "org-roam")
                  ("C-c o"     . "org")
                  ("C-c t"     . "hl-todo")
                  ("C-c C-a"   . "activities")
