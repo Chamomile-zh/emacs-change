@@ -8,6 +8,10 @@
 ;; Bookmark
 (use-package bookmark
   :ensure nil
+  :init
+  (setq bookmark-default-file
+        (expand-file-name "bookmark/bookmarks.eld" chamomile-cache-dir))
+  (make-directory (file-name-directory bookmark-default-file) t)
   :config
   (with-no-warnings
     ;; Display icons for bookmarks

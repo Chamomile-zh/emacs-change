@@ -9,6 +9,13 @@
   (require 'init-const)
   (require 'init-custom))
 
+(use-package org-id
+  :ensure nil
+  :init
+  (setq org-id-locations-file
+        (expand-file-name "org/id-locations.eld" chamomile-cache-dir))
+  (make-directory (file-name-directory org-id-locations-file) t))
+
 (use-package org
   :ensure nil
   :custom-face (org-ellipsis ((t (:foreground unspecified))))

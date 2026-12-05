@@ -86,6 +86,11 @@ early-init.el
 | save-place | `.cache/save-place/places.eld` |
 | recentf | `.cache/recentf/recentf.eld` |
 | savehist | `.cache/savehist/history` |
+| bookmark | `.cache/bookmark/bookmarks.eld` |
+| project.el | `.cache/project/projects.eld` |
+| project-x | `.cache/project-x/project-window-list` |
+| org-id | `.cache/org/id-locations.eld` |
+| 手动截图归档 | `.cache/screenshots/`（不是插件自动缓存） |
 | elfeed | `.cache/elfeed/` |
 | persistent-scratch | `.cache/persistent-scratch/`（scratch + backups） |
 | multiple-cursors | `.cache/multiple-cursors/mc-lists.el` |
