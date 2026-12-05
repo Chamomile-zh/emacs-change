@@ -57,6 +57,8 @@
 | `M-x chamomile-update-packages` | 更新 Emacs 插件 |
 | `M-x nerd-icons-install-fonts` | 安装图标字体 |
 
+`F6` / `C-F6` 设置菜单已移除；功能开关和模式栏选项直接在对应的 `lisp/init-*.el` 中配置，主题与软件源等个人选项在 `custom.el` 中配置。
+
 配置仓库的更新由 Git 或 Magit 手动管理，不使用一键更新配置命令。
 
 ## 项目会话
