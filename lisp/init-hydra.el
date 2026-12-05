@@ -39,6 +39,8 @@
             :poshandler posframe-poshandler-frame-center-near-bottom))))
 
 (use-package pretty-hydra
+  ;; Register :pretty-hydra before later modules are expanded.
+  :demand t
   :functions icons-displayable-p
   :hook (emacs-lisp-mode . pretty-hydra-add-imenu)
   :init
