@@ -42,6 +42,7 @@ early-init.el
 - `init-compile.el` 管理智能 `compile` 和复用最后一次命令的 `recompile`。
 - Dashboard 的 Restore 区域读取 `project-x` 会话数据，不自行保存布局。
 - 项目会话采用手动保存，不重新开启 idle 自动保存。
+- 修改快捷键绑定时，必须同步更新 `README.md` 的「快捷键」章节，保持文档与代码一致；快捷键设计遵循「前缀 = 类别首字母（联想）、子键 = 动作首字母」的原则。
 
 ## 已删除模块（勿恢复）
 

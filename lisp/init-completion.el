@@ -71,10 +71,8 @@
     :bind (;; C-c bindings in `mode-specific-map'
            ("C-c M-x" . consult-mode-command)
            ("C-c h"   . consult-history)
-           ("C-c k"   . consult-kmacro)
            ("C-c i"   . consult-info)
            ("C-c r"   . consult-ripgrep)
-           ("C-c T"   . consult-theme)
            ("C-."     . consult-imenu)
 
            ("C-c c e" . consult-colors-emacs)
@@ -82,6 +80,7 @@
            ("C-c c f" . describe-face)
            ("C-c c l" . find-library)
            ("C-c c t" . consult-theme)
+           ("C-c c k" . consult-kmacro)
 
            ([remap Info-search]        . consult-info)
            ([remap isearch-forward]    . consult-line)

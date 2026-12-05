@@ -41,21 +41,144 @@
 也可以通过 `M-x customize-group` 选择 `chamomile` 查看选项。
 源文件保留简短的 `Commentary` 和 `Code` 节。
 
-## 常用操作
+## 快捷键
 
-| 快捷键／命令 | 作用 |
+### 联想规则
+
+键位按「类别 + 动作」组织，前缀字母取自英文首字母，方便记忆：
+
+| 前缀 | 含义 | 助记 |
+|---|---|---|
+| `M-s` | 搜索 | **S**earch |
+| `M-g` | 跳转 | **G**oto |
+| `C-c <字母>` | 类别 | 见下表 |
+| `F 键` | 场景切换 | 功能键 |
+
+`C-c` 类别前缀：
+
+| 前缀 | 类别 | 助记 |
+|---|---|---|
+| `C-c o` | Org | **O**rg |
+| `C-c d` | 字典 | **D**ict |
+| `C-c l` | 链接 | **L**ink |
+| `C-c c` | 颜色/Consult | **C**onsult |
+| `C-c m` | 多光标 | **M**ultiple cursors |
+| `C-c w` | 窗口 | **W**indow |
+| `C-c t` | 待办 | **T**odo |
+
+### 场景（功能键）
+
+| 键 | 作用 |
 |---|---|
-| `F2` | 打开或刷新 Dashboard |
+| `F2` | 打开/刷新 Dashboard |
+| `F5` | 启动调试（dape） |
+| `M-F5` | 调试菜单（单步/断点） |
+| `F7` | 写作模式（olivetti） |
+| `F8` | 文件树（treemacs） |
+| `s-F7` | 演示（dslide） |
+| `s-F12` | 番茄钟 |
+
+### 文件与 Buffer
+
+| 键 | 作用 |
+|---|---|
+| `C-x b` | 切换 Buffer（consult） |
+| `C-x 4 b` | 其他窗口切换 Buffer |
+| `C-x C-b` | Buffer 列表（ibuffer） |
+| `C-x C-r` | 最近文件（recentf） |
+| `C-x C-d` | 目录跳转 |
+| `C-c k` | 剪贴板历史 |
+| `M-y` | 粘贴历史 |
+| `M-#` / `M-'` | 读取/保存寄存器 |
+
+### 搜索（`M-s` = Search）
+
+| 键 | 作用 |
+|---|---|
 | `C-s` | 当前 Buffer 内搜索 |
-| `C-c r` | Consult Ripgrep 项目搜索 |
-| `M-s L` | 搜索多个项目 Buffer |
+| `M-s r` | ripgrep 项目搜索 |
+| `M-s g` | grep |
+| `M-s G` | git grep |
+| `M-s l` | 当前 Buffer 行搜索 |
+| `M-s L` | 多 Buffer 搜索 |
+| `M-s d` | 按文件名找文件 |
+| `M-s s` | 高亮当前符号 |
+| `C-c r` | ripgrep（快捷键） |
+
+### 跳转（`M-g` = Goto）
+
+| 键 | 作用 |
+|---|---|
+| `M-g g` | 跳到指定行 |
+| `M-g e` | 跳到编译错误 |
+| `M-g f` | 跳到诊断（flymake） |
+| `M-g i` | 当前文件大纲（imenu） |
+| `M-g m` | 跳到标记 |
+| `C-.` | 大纲（快捷键） |
+| `M-.` | 万能动作（embark） |
+
+### 编辑
+
+| 键 | 作用 |
+|---|---|
+| `C-c m` | 多光标菜单 |
+| `M-/` | 代码补全 |
+| `C-x u` | 撤销历史树（vundo） |
+| `M-i` | 高亮当前符号 |
+| `M-o` | 打开光标处链接 |
+
+### Org 笔记（`C-c o`）
+
+| 键 | 作用 |
+|---|---|
+| `C-c o a` | 日程（agenda） |
+| `C-c o b` | 切换 Org Buffer |
+| `C-c o x` | 快速捕获（capture） |
+| `C-c C-t` | 切换 TODO 状态 |
+| `C-c C-x C-a` | 归档子树 |
+| `C-c C-x C-w` | 剪切子树 |
+
+### 字典与翻译（`C-c d`）
+
+| 键 | 作用 |
+|---|---|
+| `C-c d f` | 查词（fanyi） |
+| `C-c d d` | 双向查词 |
+| `C-c d h` | 查词历史 |
+| `C-c g` | Google 翻译 |
+
+### 链接（`C-c l`）
+
+| 键 | 作用 |
+|---|---|
+| `C-c l o` | 打开链接 |
+| `C-c l c` | 复制链接 |
+
+### 窗口与终端
+
+| 键 | 作用 |
+|---|---|
 | `C-c w` | 窗口管理菜单 |
-| `C-x m` | Ghostel 终端 |
-| `C-c f` | 当前文件诊断列表 |
-| `M-x compile` | 按项目标记推断编译／运行命令 |
-| `M-x recompile` | 复用上一次编译命令和目录 |
-| `M-x chamomile-update-packages` | 更新 Emacs 插件 |
-| `M-x nerd-icons-install-fonts` | 安装图标字体 |
+| `C-x m` | 终端（ghostel） |
+| `C-x j` | RSS（elfeed） |
+
+### 版本控制
+
+| 键 | 作用 |
+|---|---|
+| `C-x v =` | 查看 diff（diff-hl） |
+| `C-x v d` | 仓库状态 |
+| `C-x v l` | 提交日志 |
+
+### 语言与调试
+
+| 键 | 作用 |
+|---|---|
+| `C-c f` | 当前文件诊断 |
+| `C-c t j` | Go 运行测试 |
+| `C-c t x` | Go 运行程序 |
+| `M-x compile` | 编译（按项目推断命令） |
+| `M-x recompile` | 复用上次编译命令 |
 
 `F6` / `C-F6` 设置菜单已移除；功能开关和模式栏选项直接在对应的 `lisp/init-*.el` 中配置，主题与软件源等个人选项在 `custom.el` 中配置。
 
